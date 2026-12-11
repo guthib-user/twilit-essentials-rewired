@@ -40,7 +40,7 @@ jobs:
         shell: pwsh
         run: |
           foreach ($name in 'core','hud','visuals') {
-            cmake -S "rewired-$name" -B "build/$name" -G "Visual Studio 17 2022" -A x64 "-DDUSK_GAME_EXE=$PWD/runtime/sdk/windows-amd64.lib" -DREWIRED_TEST_DRIVER=OFF
+            cmake -S "rewired-$name" -B "build/$name" -G "Visual Studio 17 2022" -A x64 -T ClangCL "-DDUSK_GAME_EXE=$PWD/runtime/sdk/windows-amd64.lib" -DREWIRED_TEST_DRIVER=OFF
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
             cmake --build "build/$name" --config Release --parallel 4
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
