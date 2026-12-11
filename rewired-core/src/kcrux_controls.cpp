@@ -50,7 +50,11 @@ DEFINE_HOOK(&daAlink_c::checkNewItemChange,KcruxNewItemChange);
 DEFINE_HOOK(&daAlink_c::procFishingFoodInit,KcruxFishingFoodInit);
 DEFINE_HOOK(&dMsgFlow_c::query021,KcruxEquippedItemQuery);
 DEFINE_HOOK(&daAlink_c::orderTalk,KcruxTradeTalk);
+#ifdef _WIN32
+DEFINE_HOOK_SYMBOL("src/d/actor/d_a_mg_rod.cpp#dmg_rod_Execute",int(dmg_rod_class*),KcruxRodExecute);
+#else
 DEFINE_HOOK_SYMBOL("_ZL15dmg_rod_ExecuteP13dmg_rod_class",int(dmg_rod_class*),KcruxRodExecute);
+#endif
 DEFINE_HOOK(&daAlink_c::setHorseGetOff,KcruxDismount);
 DEFINE_HOOK(&daAlink_c::midnaTalkTrigger,RewiredMidnaTrigger);
 DEFINE_HOOK(&daAlink_c::wallGrabTrigger,KcruxGrabTrigger);
