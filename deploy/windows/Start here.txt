@@ -28,3 +28,19 @@ Compass, Manual Jumps, Rewired controls/HUD/visuals, TPDE+ textures and
 Henriko Magnifico's environment textures. Use the original creators' sites
 to share their packs publicly. Native color presets are available. The
 external DrawnShade FX runtime is unavailable in this build.
+
+For the person preparing the drive: copy this ENTIRE folder to a 16 GB
+or larger drive. Leave the Data folder alongside Install Rewired.cmd.
+Allow about 13.2 GB on the PC, plus the size of her own disc image.
+The installer selects the Windows graphics backend automatically. This
+uses the stock Windows renderer. The custom Linux buffer increase for
+the escort sequence has not been ported or tested here.
+
+If you want Steam Input, install and launch using the desktop shortcut
+once with the controller connected. In Steam add a non-Steam game using
+the target of that desktop shortcut (Windows PowerShell). In its Steam
+properties copy the shortcut's arguments, including the quoted Play.ps1
+path, into Launch Options. Enable Steam Input for that shortcut, choose
+the Gamepad template, and launch that entry from Steam. This still runs
+the Rewired launcher and opens the same saves. If a press fires twice,
+use just one mapping path or launch from the desktop directly.
