@@ -1,0 +1,30 @@
+TWILIGHT PRINCESS - REWIRED | Windows 10 / 11 (64-bit Intel or AMD)
+
+1. Double-click Install Rewired. Choose your own Twilight Princess game
+   file when the window opens (.rvz or .iso, for example).
+2. Leave the USB plugged in until setup says Ready. Your game and the HD
+   graphics are now on this PC. You can unplug the drive.
+3. Connect the PS5 controller with a USB data cable. Open Twilight Princess
+   - Rewired on the desktop. Use Options to open the pause menu.
+
+The HUD uses Xbox letters. Cross is A, Circle is B, Square is X, Triangle
+is Y. L1 is LB (tap for map, hold for minimap), R1 is RB (items). L2 is LT,
+R2 is RT. L3 calls Midna. The four D-pad directions and R2 are item slots.
+
+If nothing responds, plug in before opening the desktop shortcut again and
+check that the controller is assigned to Player 1 in the game's controls.
+If a single press moves twice, exit any extra controller remapper and
+relaunch. A wired DualSense works through the game's SDL controller path.
+If you already use Steam Input with its Gamepad template, use one virtual
+Xbox controller. The launcher seeds the map for the device it sees.
+
+Re-running Install Rewired restores the shortcut and keeps your progress.
+The installed game, settings and saves are under %LOCALAPPDATA%\Twilit Rewired.
+To move to a new PC, install from USB, close the game, then copy Profile from
+the old installation to the new one to bring saved progress and settings.
+
+Personal kit: Dusklight 2.0.3, Twilit Essentials 3.0.2 by Fimmel, Twilight
+Compass, Manual Jumps, Rewired controls/HUD/visuals, TPDE+ textures and
+Henriko Magnifico's environment textures. Use the original creators' sites
+to share their packs publicly. Native color presets are available. The
+external DrawnShade FX runtime is unavailable in this build.

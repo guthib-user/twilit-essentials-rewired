@@ -45,6 +45,9 @@ jobs:
             cmake --build "build/$name" --config Release --parallel 4
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
+      - name: Check the Windows installer
+        shell: powershell
+        run: ./tests/windows_usb.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: windows-modules
