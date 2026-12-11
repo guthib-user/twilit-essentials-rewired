@@ -1,0 +1,52 @@
+name: Windows Rewired modules
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-usb]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: TwilitRealm/dusklight
+          ref: 40457c6adb381928e4b5fef6ed459ed291edd5e2
+          path: vendor/dusklight
+          sparse-checkout: |
+            assets/GZ2E01
+            cmake
+            include
+            libs/JSystem/include
+            sdk
+            src
+      - uses: actions/checkout@v4
+        with:
+          repository: encounter/aurora
+          ref: 3227d76c60e1e782ca576610bce61c9e7744d8be
+          path: vendor/dusklight/extern/aurora
+          sparse-checkout: |
+            cmake
+            include
+      - name: Get the release import library
+        shell: pwsh
+        run: |
+          curl.exe -fLsS --retry 3 -o runtime.zip https://github.com/TwilitRealm/dusklight/releases/download/v2.0.3/Dusklight-v2.0.3-win32-x86_64.zip
+          if ((Get-FileHash runtime.zip).Hash -ne 'AC63514EEB13CD4E9BD22BE02DABEE4952D1331A78F0496326BBA2B577B12CAF') { throw 'Wrong runtime archive' }
+          Expand-Archive runtime.zip runtime
+      - name: Build production modules
+        shell: pwsh
+        run: |
+          foreach ($name in 'core','hud','visuals') {
+            cmake -S "rewired-$name" -B "build/$name" -G "Visual Studio 17 2022" -A x64 "-DDUSK_GAME_EXE=$PWD/runtime/sdk/windows-amd64.lib" -DREWIRED_TEST_DRIVER=OFF
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            cmake --build "build/$name" --config Release --parallel 4
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-modules
+          path: build/*/mods/*.dusk
+          if-no-files-found: error
