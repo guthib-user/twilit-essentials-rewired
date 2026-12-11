@@ -18,6 +18,9 @@ namespace {
 DEFINE_HOOK(&dMenu_Fmap2DTop_c::checkPlayerWarpAccept, RewiredMapWarpEligibility);
 DEFINE_HOOK(&dComIfGs_isEventBit, RewiredShadowCrystalCheck);
 
+using ConfigLookup = decltype(&dusk::config::GetConfigVar);
+ConfigLookup lookupConfig = nullptr;
+
 constexpr u16 ShadowCrystal = 0x0D04;
 thread_local unsigned s_warpEligibilityDepth = 0;
 
@@ -40,7 +43,7 @@ void after_event_bit(ModContext*, void* args, void* result, void*) {
     if (!link || link->checkWolf()) return;
 
     const auto* setting = dynamic_cast<const dusk::config::ConfigVar<bool>*>(
-        dusk::config::GetConfigVar("mod.com_dusklight_twilit__essentials.generalHumanWarpAnimation"));
+        lookupConfig("mod.com_dusklight_twilit__essentials.generalHumanWarpAnimation"));
     // Only this map eligibility query sees the Shadow Crystal requirement
     // satisfied. The native portal, terrain, and story checks still run.
     if (setting && setting->getValue()) *static_cast<BOOL*>(result) = TRUE;
@@ -48,6 +51,11 @@ void after_event_bit(ModContext*, void* args, void* result, void*) {
 }
 
 ModResult initialize_rewired_map_warp(ModError* error) {
+    // The Windows release exposes this function in its symbol manifest only.
+    void* address = nullptr;
+    if (svc_hook->resolve(mod_ctx, "dusk::config::GetConfigVar", &address, nullptr) != MOD_OK || !address)
+        return mods::set_error(error, MOD_UNAVAILABLE, "could not locate the human warp setting");
+    lookupConfig = reinterpret_cast<ConfigLookup>(address);
     auto result = mods::hook::add_pre<RewiredMapWarpEligibility>(svc_hook, before_eligibility);
     if (result == MOD_OK)
         result = mods::hook::add_post<RewiredMapWarpEligibility>(svc_hook, after_eligibility);
